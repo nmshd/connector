@@ -100,7 +100,7 @@
         "@nmshd/content": "7.5.22",
         "@nmshd/core-types": "7.5.22",
         "@nmshd/typescript-rest-swagger": "2.0.10",
-        "@types/amqplib": "0.10.8",
+        "@types/amqplib": "2.2.1",
         "@types/compression": "1.8.1",
         "@types/cors": "2.8.19",
         "@types/express": "5.0.6",
