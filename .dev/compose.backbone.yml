@@ -39,7 +39,7 @@ services:
         target: app/appsettings.override.json
 
   sse-server:
-    image: ghcr.io/nmshd/backbone-sse-server:7.2.7@sha256:3af799fbe90eec645e054003161e9768be847f28873fa9263f318ef0ffcc4264
+    image: ghcr.io/nmshd/backbone-sse-server:7.2.9@sha256:95c98e726f16cccb43e9e36701ae9f280faba9608b6579203543bfa4c36e0b70
     environment:
       - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT}
     ports:
