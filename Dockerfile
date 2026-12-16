@@ -1,4 +1,4 @@
-FROM dhi.io/node:26.14.0-dev@sha256:16766375b9d473df999760ff730a4fa327152bf2daf9bb874fc9b6eaa2a1fe66 AS builder
+FROM dhi.io/node:26.14.0-dev@sha256:63dfddd6ae758f5fd2a184aa9bb9624ab6228bd6a6b5aa685cd4203baf1daa6f AS builder
 
 ARG COMMIT_HASH
 ARG BUILD_NUMBER
@@ -16,7 +16,7 @@ COPY packages/types/src packages/types/src
 RUN npm run build:ci --ws
 RUN .ci/writeBuildInformation.sh
 
-FROM dhi.io/node:26.14.0-dev@sha256:16766375b9d473df999760ff730a4fa327152bf2daf9bb874fc9b6eaa2a1fe66 AS installer
+FROM dhi.io/node:26.14.0-dev@sha256:63dfddd6ae758f5fd2a184aa9bb9624ab6228bd6a6b5aa685cd4203baf1daa6f AS installer
 
 ARG VERSION
 
