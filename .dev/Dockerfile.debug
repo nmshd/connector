@@ -1,4 +1,4 @@
-FROM dhi.io/node:26.14.0-dev@sha256:63dfddd6ae758f5fd2a184aa9bb9624ab6228bd6a6b5aa685cd4203baf1daa6f AS builder
+FROM dhi.io/node:26.15.0-dev@sha256:29eacd308f4d32c5b0ee011bd1aba9a714c3e1bba31d409ffadc107254f6f491 AS builder
 WORKDIR /usr/app
 
 # Webserver, Debugger
