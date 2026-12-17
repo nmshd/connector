@@ -1,4 +1,4 @@
-FROM dhi.io/node:26.14.0-dev@sha256:63dfddd6ae758f5fd2a184aa9bb9624ab6228bd6a6b5aa685cd4203baf1daa6f AS builder
+FROM dhi.io/node:26.15.0-dev@sha256:29eacd308f4d32c5b0ee011bd1aba9a714c3e1bba31d409ffadc107254f6f491 AS builder
 
 ARG COMMIT_HASH
 ARG BUILD_NUMBER
@@ -16,7 +16,7 @@ COPY packages/types/src packages/types/src
 RUN npm run build:ci --ws
 RUN .ci/writeBuildInformation.sh
 
-FROM dhi.io/node:26.14.0-dev@sha256:63dfddd6ae758f5fd2a184aa9bb9624ab6228bd6a6b5aa685cd4203baf1daa6f AS installer
+FROM dhi.io/node:26.15.0-dev@sha256:29eacd308f4d32c5b0ee011bd1aba9a714c3e1bba31d409ffadc107254f6f491 AS installer
 
 ARG VERSION
 
@@ -29,7 +29,7 @@ RUN npm --prefix packages/types version --no-git-tag-version $VERSION
 
 RUN npm ci --omit=dev
 
-FROM dhi.io/node:26.14.0@sha256:6f16981930549a2566f40704a89f93fa9aba484d9dcc97d60923296abc311745
+FROM dhi.io/node:26.15.0@sha256:709a0d20b4c87158698eda9cc48d0cd56c3ef5ab96dab8bdb81d8813aaf2f467
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=5 CMD [ "node", "/usr/app/dist/healthcheck.js" ]
 LABEL org.opencontainers.image.source="https://github.com/nmshd/connector"
