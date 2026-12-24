@@ -2,7 +2,7 @@ name: local-test-backbone
 
 services:
   consumer-api:
-    image: ghcr.io/nmshd/backbone-consumer-api:7.2.11@sha256:f34962de6dc2db78cdf232c6ffc1bce63a45f386738b5118a612039f4c9c699b
+    image: ghcr.io/nmshd/backbone-consumer-api:7.2.12@sha256:586449b32580b06431e9b49f6eb41882b0977c5f4d09f01a88a3e8c0b8a88b1a
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT}
@@ -71,7 +71,7 @@ services:
         target: app/appsettings.override.json
 
   database-migrator:
-    image: ghcr.io/nmshd/backbone-database-migrator:7.2.11@sha256:e46b84246ce366ce4d9a2a0ae6adfae206085d84b397a6305745183374c47ff5
+    image: ghcr.io/nmshd/backbone-database-migrator:7.2.12@sha256:126a9820189b1cecd159e42839e2b80491a9ef96b04bca10995964e4b378e626
     environment:
       Infrastructure__SqlDatabase__Provider: Postgres
       Infrastructure__SqlDatabase__ConnectionString: "Server=postgres;Database=enmeshed;User Id=postgres;Password=Passw0rd;Port=5432"
