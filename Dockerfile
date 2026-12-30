@@ -29,7 +29,7 @@ RUN npm --prefix packages/types version --no-git-tag-version $VERSION
 
 RUN npm ci --omit=dev
 
-FROM dhi.io/node:26.15.1@sha256:947aa3cc5fa72a65588eeb32e4122e3fc87a9006905cc5dcd9f677a7fdac6456
+FROM dhi.io/node:26.15.1@sha256:2793c73455a6213b1df9d4c665e4b16aadf4bdcbaff5c621008d66b4bd47e03c
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=5 CMD [ "node", "/usr/app/dist/healthcheck.js" ]
 LABEL org.opencontainers.image.source="https://github.com/nmshd/connector"
