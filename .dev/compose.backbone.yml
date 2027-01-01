@@ -2,7 +2,7 @@ name: local-test-backbone
 
 services:
   consumer-api:
-    image: ghcr.io/nmshd/backbone-consumer-api:7.2.12@sha256:586449b32580b06431e9b49f6eb41882b0977c5f4d09f01a88a3e8c0b8a88b1a
+    image: ghcr.io/nmshd/backbone-consumer-api:7.2.14@sha256:be2ef1c3d6f58cf4e800e5ecf48a96eabfa61aa3e5456b9a4cfd149473fae8f0
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT}
@@ -24,7 +24,7 @@ services:
         target: app/appsettings.override.json
 
   event-handler-service:
-    image: ghcr.io/nmshd/backbone-event-handler:7.2.11@sha256:cb3a96fe8ed766032fbd8188a0eb72e9c429d74e7208a096cd295a98ddf7ad91
+    image: ghcr.io/nmshd/backbone-event-handler:7.2.14@sha256:ceab191e22b5e33f4616acfd61aec0384c74ef408e535c1ddac6ab0595dc8310
     environment:
       - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT}
     depends_on:
@@ -39,7 +39,7 @@ services:
         target: app/appsettings.override.json
 
   sse-server:
-    image: ghcr.io/nmshd/backbone-sse-server:7.2.11@sha256:c773c4128accea1049f9049080ca5619fe64b27911b0742707091a291ac8319d
+    image: ghcr.io/nmshd/backbone-sse-server:7.2.14@sha256:629900839f708d8184374dfb2665607da42cf88d4c85bb8883c3425b74fc5a03
     environment:
       - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT}
     ports:
@@ -52,7 +52,7 @@ services:
         target: app/appsettings.override.json
 
   admin-ui:
-    image: ghcr.io/nmshd/backbone-admin-ui:7.2.11@sha256:88c1e226e1c57c1f16f6d3f33c6da5e50af7be0606fd03f2ef5a042588e8c23a
+    image: ghcr.io/nmshd/backbone-admin-ui:7.2.14@sha256:4e3c06dabbd5f64787bcfb4cefd24d5d43e0feafbd0a37dbc09cffd55549cf7e
     environment:
       - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT}
     ports:
@@ -71,7 +71,7 @@ services:
         target: app/appsettings.override.json
 
   database-migrator:
-    image: ghcr.io/nmshd/backbone-database-migrator:7.2.12@sha256:126a9820189b1cecd159e42839e2b80491a9ef96b04bca10995964e4b378e626
+    image: ghcr.io/nmshd/backbone-database-migrator:7.2.14@sha256:18ba1ba6ece570a6222aee2be3dd54e21913fe63d04daa4d5f6014f813d74bbe
     environment:
       Infrastructure__SqlDatabase__Provider: Postgres
       Infrastructure__SqlDatabase__ConnectionString: "Server=postgres;Database=enmeshed;User Id=postgres;Password=Passw0rd;Port=5432"
@@ -109,7 +109,7 @@ services:
   ### seeds ###
 
   seed-client:
-    image: ghcr.io/nmshd/backbone-admin-cli:7.2.11@sha256:0194f5b0b3e5c593133857d9c8b8da8227b2091b064f46eafda770de48445689
+    image: ghcr.io/nmshd/backbone-admin-cli:7.2.14@sha256:011ebdc91bc9dc863e88d34b8ac30023eaf39e75aed58064c65aebec0f682fd9
     depends_on:
       consumer-api:
         condition: service_healthy
